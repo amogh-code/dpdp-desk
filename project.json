@@ -1,0 +1,63 @@
+{
+  "title": "DPDP Desk",
+  "words": "Data consent",
+  "what": [
+    "A free WordPress plugin that makes a site's trackers wait until a visitor says yes, for small Indian businesses.",
+    "The page lets you feel it: stamp three files about you, and watch what the shop learns.",
+    "Beside it, a pretend tea shop runs the plugin's own banner while you see the owner's desk react."
+  ],
+  "use": [
+    "Drag the YES or NO stamp onto a file.",
+    "Scroll to the tea shop, make a choice, then change your mind with Privacy choices.",
+    "Open My data in the shop and send a request.",
+    "Press Open in WordPress to try the whole plugin, or Download to install it."
+  ],
+  "built": [
+    "Chosen scripts are written into the page as plain text. When a visitor agrees, the browser code turns them back into scripts and runs them one at a time, in order.",
+    "Taking back a yes reloads the page, because code that has already run can only be stopped by a fresh page.",
+    "Every choice is tied to a fingerprint of the notice, so changing the notice asks everyone again.",
+    "Opening the emailed link does nothing until the person presses Confirm, because mail scanners open links too.",
+    "26 browser checks pass on a real WordPress 6.9 site, and WordPress's own Plugin Check finds no errors."
+  ],
+  "stack": [
+    {
+      "name": "PHP and WordPress",
+      "why": "stores choices and requests in the site's own database"
+    },
+    {
+      "name": "Plain JavaScript",
+      "why": "shows the banner, holds and releases scripts, and moves the stamps"
+    },
+    {
+      "name": "SVG and CSS",
+      "why": "draw every picture on the page"
+    },
+    {
+      "name": "WordPress Playground",
+      "why": "opens the full plugin in a browser tab"
+    }
+  ],
+  "research": [
+    {
+      "text": "Consent needs a clear action, can be read in English or a scheduled Indian language, and must be about as easy to take back as to give. That is why nothing is ticked in advance and the choices button never goes away.",
+      "source": "Digital Personal Data Protection Act, section 6, 2023",
+      "url": "https://dpdpa.com/dpdpa2023/chapter-2/section6.html"
+    },
+    {
+      "text": "A notice must list each kind of data and what it is for. The plugin asks for exactly those columns.",
+      "source": "Digital Personal Data Protection Rules, rule 3, 2025",
+      "url": "https://dpdpa.com/dpdparules/rule3.html"
+    },
+    {
+      "text": "Most business duties start on 13 May 2027.",
+      "source": "eChai Ventures, When do the DPDP Rules come into force",
+      "url": "https://echai.ventures/startingup/registrations-notices/when-do-the-dpdp-rules-come-into-force-and-what-are-the-deadlines-for-my-business"
+    }
+  ],
+  "limits": [
+    "It can't make a business compliant, and it isn't legal advice. No lawyer has reviewed it.",
+    "It holds only scripts that WordPress loads by name or that are tagged by hand. It can't hold images, embeds or server cookies.",
+    "Shop owners must supply their own checked translations.",
+    "It has not been used on a live shop yet, and WordPress.org has not reviewed it yet."
+  ]
+}

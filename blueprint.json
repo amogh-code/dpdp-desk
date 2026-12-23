@@ -1,0 +1,25 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/?pagename=my-data",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "login": true,
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "url",
+        "url": "https://amogh-code.github.io/dpdp-desk/dpdp-desk.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire '/wordpress/wp-load.php';\n$settings = json_decode( '{\"enabled\": 1, \"business\": \"Cutting Chai\", \"contact_name\": \"Privacy desk\", \"contact_email\": \"privacy@example.com\", \"response_days\": 30, \"board_url\": \"\", \"notice_page\": 0, \"banner_text\": \"May we use these? Nothing starts until you say yes.\", \"purposes\": [{\"key\": \"visits\", \"label\": \"Count visits\", \"data\": \"Pages you open\", \"purpose\": \"To see what people read\", \"service\": \"A better shop\", \"scripts\": \"\"}, {\"key\": \"ads\", \"label\": \"Ads that follow you\", \"data\": \"Things you look at\", \"purpose\": \"To show you ads\", \"service\": \"Offers\", \"scripts\": \"\"}, {\"key\": \"place\", \"label\": \"Find my nearest shop\", \"data\": \"Where you are\", \"purpose\": \"To find a shop near you\", \"service\": \"Shop finder\", \"scripts\": \"\"}], \"translations\": []}', true );\n$settings['notice_page'] = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'My data', 'post_name' => 'my-data', 'post_content' => \"[dpdp_request_form]\\n\\n[dpdp_notice]\" ) );\nupdate_option( 'dpdp_desk_settings', $settings );\nupdate_option( 'blogname', 'Cutting Chai' );\n"
+    }
+  ]
+}

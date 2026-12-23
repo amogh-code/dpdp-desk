@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cutting Chai (pretend shop)</title>
+<!-- The plugin's own files, exactly as they ship. -->
+<link rel="stylesheet" href="plugin/dpdp-desk/assets/dpdp-desk.css">
+<link rel="stylesheet" href="demo/shop.css">
+</head>
+<body>
+<header><b>Cutting Chai</b><nav><button type="button" data-view="home" aria-pressed="true">Chai</button><button type="button" data-view="mine" aria-pressed="false">My data</button></nav></header>
+<main id="home">
+<svg viewBox="0 0 320 250" role="img" aria-label="A glass of tea"><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"><path class="steam" d="M130 62c-14-16 14-26 0-46"/><path class="steam" d="M162 58c-14-16 14-26 0-46"/><path class="steam" d="M194 62c-14-16 14-26 0-46"/></g><path d="M102 78h120l-16 150h-88z" fill="#fff" opacity=".35"/><path d="M106 104h112l-12 116h-88z" fill="#a4511f"/><path d="M106 104h112l-1.600 16H107.600z" fill="#d99a5b"/><g stroke="#fff" stroke-width="3" opacity=".45"><path d="M130 82l8 140M162 82v140M194 82l-8 140"/></g><path d="M102 78h120l-16 150h-88z" fill="none" stroke="#5b2410" stroke-width="5" stroke-linejoin="round"/></svg>
+<p>Half a glass. Full strength.</p>
+</main>
+<main id="mine" hidden>
+<form class="dpdp-form" id="dpdp-form-1">
+ <p><label>What would you like us to do? <select name="type" required>
+ <option value="access">See the data you hold about me</option>
+ <option value="correction">Correct or update my data</option>
+ <option value="erasure">Erase my data</option>
+ <option value="nomination">Name someone to act for me</option>
+ <option value="grievance">Raise a complaint</option>
+ </select></label></p>
+ <p><label>Your name<input name="name" maxlength="190" autocomplete="name" required></label></p>
+ <p><label>Your email<input name="email" type="email" maxlength="190" autocomplete="email" required></label></p>
+ <p><label>Details (optional)<textarea name="details" rows="4" maxlength="5000"></textarea></label></p>
+ <p class="dpdp-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></p>
+ <p><button class="dpdp-btn" type="submit">Send request</button></p>
+ <p class="dpdp-status" role="status"></p>
+ </form>
+<div class="dpdp-notice">
+ <h2>How Cutting Chai uses your personal data</h2>
+ <p>We use the following data only if you agree. Saying no does not stop you from using the rest of this site.</p>
+ <div class="dpdp-scroll"><table>
+ <thead><tr>
+ <th scope="col">Data we use</th>
+ <th scope="col">Why we use it</th>
+ <th scope="col">What it makes possible</th>
+ </tr></thead>
+ <tbody>
+ <tr><td>Pages you open</td><td>To see what people read</td><td>A better shop</td></tr>
+ <tr><td>Things you look at</td><td>To show you ads</td><td>Offers</td></tr>
+ <tr><td>Where you are</td><td>To find a shop near you</td><td>Shop finder</td></tr>
+ </tbody>
+ </table></div>
+ <h3>Your choices</h3>
+ <p><button type="button" class="dpdp-btn dpdp-open">Change or withdraw my consent</button></p>
+ <p>
+ You can ask to see, correct or erase your data, name someone to act for you, or raise a complaint with us. We answer within 30 days. </p>
+ <p>
+ Questions about your data: Privacy desk <a href="mailto:privacy@example.com">privacy@example.com</a>
+ </p>
+ <p>
+ You can also complain to the Data Protection Board of India. </p>
+ </div>
+</main>
+<script>
+// Stands in for WordPress: same checks, but the records go to the desk beside this frame.
+var dpdpDesk = {"banner": "1", "rest": "https://shop.invalid/dpdp-desk/v1/", "version": "59b7923590a2", "purposes": [{"key": "visits", "label": "Count visits", "data": "Pages you open", "purpose": "To see what people read", "service": "A better shop"}, {"key": "ads", "label": "Ads that follow you", "data": "Things you look at", "purpose": "To show you ads", "service": "Offers"}, {"key": "place", "label": "Find my nearest shop", "data": "Where you are", "purpose": "To find a shop near you", "service": "Shop finder"}], "langs": {"en": {"name": "English", "banner": "May we use these? Nothing starts until you say yes.", "accept": "Accept all", "reject": "Reject all", "choose": "Privacy choices", "save": "Save my choices", "notice": ""}}, "rtl": ["ks", "sd", "ur"], "noticeUrl": "", "path": "/", "text": {"notice": "Full privacy notice", "error": "That did not save. Please try again.", "sending": "Sending…", "lang": "Language"}};
+</script>
+<script src="demo/pretend-server.js"></script>
+<!-- Three pretend trackers, held the way the plugin holds real ones. -->
+<script type="text/plain" data-dpdp="visits">tellDesk( { ran: 'visits' } );</script>
+<script type="text/plain" data-dpdp="ads">tellDesk( { ran: 'ads' } );</script>
+<script type="text/plain" data-dpdp="place">tellDesk( { ran: 'place' } );</script>
+<script src="plugin/dpdp-desk/assets/dpdp-desk.js"></script>
+</body>
+</html>
