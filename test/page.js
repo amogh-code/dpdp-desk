@@ -5,7 +5,7 @@ const fs = require( 'fs' );
 const path = require( 'path' );
 const assert = require( 'assert' );
 const root = path.join( __dirname, '..' );
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
+const types = { '.html': 'text/html', '.svg': 'image/svg+xml', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
 const server = http.createServer( ( q, r ) => {
 	const f = path.join( root, decodeURIComponent( q.url.split( '?' )[ 0 ] ).replace( /\/$/, '/index.html' ) );
 	fs.readFile( f, ( e, d ) => {
@@ -13,6 +13,66 @@ const server = http.createServer( ( q, r ) => {
 		r.end( d );
 	} );
 } );
+
+// The start page: the guess works, and every way in reaches the desk.
+async function start( browser, name, options ) {
+	const context = await browser.newContext( options );
+	const page = await context.newPage();
+	page.setDefaultTimeout( 8000 );
+	const errors = [];
+	page.on( 'pageerror', ( e ) => errors.push( e.message ) );
+	await context.route( 'https://amogh-code.github.io/**', ( r ) => r.abort() );
+	const home = `http://localhost:${ server.address().port }/`;
+	const wide = () => page.evaluate( () => document.documentElement.scrollWidth > innerWidth );
+	await page.goto( home );
+	assert.equal( await wide(), false, 'no sideways scroll' );
+	const go = page.locator( options.isMobile ? '.float' : '#go' );
+	const box = await go.boundingBox();
+	assert.ok( box.y + box.height <= options.viewport.height, 'Start is on the first screen' );
+	assert.equal( await page.isDisabled( '#check' ), true, 'no answer before a guess' );
+	const grid = await page.locator( '#grid' ).boundingBox();
+	await page.locator( '#range' ).click( { position: { x: grid.width / 2, y: 40 } } );
+	assert.ok( Math.abs( await page.inputValue( '#range' ) - 50 ) < 4, 'the guess follows the pointer' );
+	await page.click( '#check' );
+	assert.equal( await page.innerText( '#out' ), '13' );
+	await page.evaluate( () => scrollTo( 0, 0 ) );
+	await go.click();
+	await page.waitForURL( '**/play.html' );
+	await page.waitForFunction( () => document.querySelector( '#wait' ).hidden );
+	assert.equal( await page.getAttribute( '#sound', 'aria-pressed' ), 'false', 'sound starts off' );
+	await page.goto( home );
+	assert.match( await page.innerText( '#skip' ), /Welcome back/ );
+	await page.keyboard.press( 'Enter' );
+	await page.waitForURL( '**/play.html' );
+	for ( const [ i, key, word ] of [ [ 0, 'y', 'yes' ], [ 1, 'n', 'no' ], [ 2, 'n', 'no' ] ] ) {
+		await page.keyboard.press( key );
+		await page.waitForFunction( ( [ n, w ] ) => document.querySelectorAll( '.file' )[ n ].dataset.is === w, [ i, word ] );
+		await page.waitForTimeout( 900 );
+	}
+	assert.equal( await page.innerText( '#say' ), 'It knows one thing.' );
+	assert.equal( await page.isVisible( '#next' ), true );
+	await page.goto( home + '?from=old' );
+	await page.waitForURL( '**/play.html?from=old' );
+	await page.goto( home + 'how.html' );
+	assert.equal( await wide(), false, 'no sideways scroll' );
+	assert.deepEqual( errors, [] );
+	await context.close();
+	console.log( 'ok start page,', name );
+}
+
+// The shop frame fails to load: the page says so and offers another try.
+async function broken( browser ) {
+	const page = await browser.newPage();
+	await page.route( 'https://amogh-code.github.io/**', ( r ) => r.abort() );
+	await page.route( '**/shop.html', ( r ) => r.abort() );
+	await page.goto( `http://localhost:${ server.address().port }/play.html` );
+	await page.waitForSelector( '#retry:visible', { timeout: 12000 } );
+	await page.unroute( '**/shop.html' );
+	await page.click( '#retry' );
+	await page.waitForFunction( () => document.querySelector( '#wait' ).hidden );
+	await page.close();
+	console.log( 'ok shop fails, then opens' );
+}
 
 async function run( browser, name, options ) {
 	if ( process.env.ONLY && process.env.ONLY !== name ) {
@@ -27,7 +87,7 @@ async function run( browser, name, options ) {
 		const body = fs.readFileSync( process.env.SIGNATURE, 'utf8' );
 		await context.route( 'https://amogh-code.github.io/**', ( r ) => ( r.request().url().endsWith( 'signature.js' ) ? r.fulfill( { body, contentType: 'text/javascript' } ) : r.abort() ) );
 	}
-	await page.goto( `http://localhost:${ server.address().port }/` );
+	await page.goto( `http://localhost:${ server.address().port }/play.html` );
 	const is = ( i ) => page.locator( '.file' ).nth( i ).getAttribute( 'data-is' );
 	const until = ( i, word ) => page.waitForFunction( ( [ n, w ] ) => document.querySelectorAll( '.file' )[ n ].dataset.is === w, [ i, word ] );
 	const lit = ( k ) => page.locator( `.pane.lit[data-k=${ k }]` ).count();
@@ -93,6 +153,11 @@ server.listen( 0, async () => {
 	const browser = await chromium.launch();
 	try {
 		await Promise.all( [
+			start( browser, 'laptop', { viewport: { width: 1366, height: 768 } } ),
+			start( browser, 'phone', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } ),
+			start( browser, 'small phone', { viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true } ),
+			start( browser, 'tablet', { viewport: { width: 1024, height: 768 } } ),
+			broken( browser ),
 			run( browser, 'laptop', { viewport: { width: 1366, height: 768 } } ),
 			run( browser, 'phone', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } ),
 			run( browser, 'small phone', { viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true } ),

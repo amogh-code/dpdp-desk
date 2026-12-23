@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How it works: DPDP Desk</title>
+<meta name="description" content="How the plugin holds trackers until you answer, what was checked, and what it cannot tell you.">
+<meta name="author" content="Amogh Sai Krishnan">
+<meta property="og:title" content="How it works: DPDP Desk"><meta property="og:description" content="How the plugin holds trackers until you answer, what was checked, and what it cannot tell you."><meta property="og:url" content="https://amogh-code.github.io/dpdp-desk/how.html"><meta property="og:image" content="https://amogh-code.github.io/dpdp-desk/demo/cover.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d3e8e6">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="demo/fonts/rozha-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="demo/fonts/courier-prime-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="demo/start.css">
+</head>
+<body class="how">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.300" result="holes"/><feComposite in="SourceGraphic" in2="holes" operator="in"/></filter>
+<symbol id="p-visits" viewBox="0 0 100 100"><path d="M34 14c11 0 15 12 13 24-2 9-3 13-12 13S23 47 21 38C18 26 23 14 34 14zM24 57h22c1 10-2 18-11 18s-12-9-11-18z"/><path d="M68 32c11 0 16 12 13 24-2 9-5 13-14 13s-10-4-12-13c-2-12 2-24 13-24zM56 75h22c1 10-3 18-12 18s-11-8-10-18z"/></symbol>
+<symbol id="p-ads" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 20c24 0 40 20 46 30-6 10-22 30-46 30S10 60 4 50c6-10 22-30 46-30zm0 9a21 21 0 1 0 0 42 21 21 0 0 0 0-42zm0 11a10 10 0 1 1 0 20 10 10 0 0 1 0-20z"/></symbol>
+<symbol id="p-place" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 5c20 0 33 14 33 32 0 22-22 41-33 58-11-17-33-36-33-58C17 19 30 5 50 5zm0 20a13 13 0 1 0 0 26 13 13 0 0 0 0-26z"/></symbol>
+</svg>
+<header><a href="./">DPDP Desk</a>
+<h1>Ask first. Then start.</h1>
+<p>Most sites run small scripts made by other companies. Many start watching as soon as a page opens. This plugin holds the ones a shop picks until you answer.</p></header>
+<main>
+<section><h2>From held to gone</h2>
+<ol class="four">
+<li><svg viewBox="0 0 200 160" aria-hidden="true"><path d="M0 0h200v160H0z" fill="#d3e8e6"/><path d="M30 40h140v96H30z" fill="#e6c284"/><path d="M30 40h54l10-16H30z" fill="#d2a964"/><text x="100" y="82" text-anchor="middle" font-size="25" fill="#1d1a2b">&lt;script&gt;</text><path d="M30 104h140M100 40v96" stroke="#c4182d" stroke-width="10"/><circle cx="100" cy="104" r="14" fill="#c4182d"/></svg><h3>Held</h3><p>The script arrives as plain text, so the browser won’t run it.</p></li>
+<li><svg viewBox="0 0 200 160" aria-hidden="true"><path d="M0 0h200v160H0z" fill="#d3e8e6"/><rect x="22" y="26" width="156" height="110" rx="8" fill="#fff" stroke="#1d1a2b" stroke-width="5"/><path d="M36 46h14v14H36zM36 68h14v14H36z" fill="none" stroke="#1d1a2b" stroke-width="4"/><path d="M60 53h84M60 75h66" stroke="#1d1a2b" stroke-width="6"/><rect x="36" y="98" width="60" height="26" rx="5" fill="#0b4f9c"/><rect x="104" y="98" width="60" height="26" rx="5" fill="#0b4f9c"/><text x="66" y="117" text-anchor="middle" font-size="17" fill="#fff">Yes</text><text x="134" y="117" text-anchor="middle" font-size="17" fill="#fff">No</text></svg><h3>Asked</h3><p>Nothing is ticked. Yes and no are the same size.</p></li>
+<li><svg viewBox="0 0 200 160" aria-hidden="true"><path d="M0 0h200v160H0z" fill="#d3e8e6"/><path d="M36 18h136v124H36z" fill="#fff" stroke="#1d1a2b" stroke-width="5"/><path d="M28 18h16v124H28z" fill="#c4182d"/><text x="54" y="51" font-size="17" fill="#1d1a2b">9:41</text><use href="#p-visits" x="104" y="32" width="24" height="24" fill="#4a2391"/><use href="#p-ads" x="136" y="32" width="24" height="24" fill="#a9a3a0"/><text x="54" y="87" font-size="17" fill="#1d1a2b">9:42</text><use href="#p-visits" x="104" y="68" width="24" height="24" fill="#a9a3a0"/><use href="#p-ads" x="136" y="68" width="24" height="24" fill="#a9a3a0"/><text x="54" y="123" font-size="17" fill="#1d1a2b">9:50</text><use href="#p-visits" x="104" y="104" width="24" height="24" fill="#4a2391"/><use href="#p-ads" x="136" y="104" width="24" height="24" fill="#4a2391"/></svg><h3>Written down</h3><p>The answer is saved with the time and the notice you saw.</p></li>
+<li><svg viewBox="0 0 200 160" aria-hidden="true"><path d="M0 0h200v160H0z" fill="#d3e8e6"/><path d="M100 0v44" stroke="#1d1a2b" stroke-width="5"/><path d="M86 40h28v18H86z" fill="#1d1a2b"/><circle cx="100" cy="92" r="38" fill="#b48c4b" stroke="#1d1a2b" stroke-width="5"/><use href="#p-visits" x="78" y="70" width="44" height="44" fill="#8a6731"/><g transform="translate(140 128) rotate(-7)"><g class=""><path d="M-52-29H52V29H-52z" fill="#fff"/><rect x="-47" y="-24" width="94" height="48" rx="6" fill="none" stroke="#c4182d" stroke-width="5"/><text class="mark" y="14" fill="#c4182d">NO</text></g></g></svg><h3>Taken back</h3><p>Say no later and the page reloads without the script.</p></li>
+</ol></section>
+<section class="split">
+<div class="y"><h2>Checked</h2><ul>
+<li>26 browser checks passed on a real WordPress 6.9 site.</li>
+<li>WordPress’s own Plugin Check found no errors.</li>
+<li>This demo is tested in a real browser at phone and laptop sizes.</li></ul></div>
+<div class="n"><h2>Not checked</h2><ul>
+<li>No lawyer has reviewed it.</li>
+<li>No live shop uses it yet, and WordPress.org hasn’t reviewed it.</li>
+<li>Nobody has measured whether visitors understand it better than other pop-ups. “No must be as easy as yes” is our view of a fair question.</li></ul></div>
+</section>
+<section class="cant"><h2>What it can’t tell you</h2><ul>
+<li>If a business follows the law. A pop-up is only one part of it.</li>
+<li>Which scripts are trackers. The shop owner has to pick them.</li>
+<li>What a company does with your data after a yes.</li>
+<li>If a site tracks you another way. It can’t hold images, embeds or cookies set by the server.</li></ul></section>
+<section class="src"><h2>Where the rules come from</h2><ul>
+<li><p>A yes needs a clear action. Taking it back must be about as easy as giving it. You can read the question in English or any of 22 Indian languages.</p><a href="https://dpdpa.com/dpdpa2023/chapter-2/section6.html">Digital Personal Data Protection Act 2023, section 6</a></li>
+<li><p>The notice must list each kind of data and what it’s for.</p><a href="https://dpdpa.com/dpdparules/rule3.html">Digital Personal Data Protection Rules 2025, rule 3</a></li>
+<li><p>The main duties start in May 2027. Some guides say the 13th and some the 14th, so check with a lawyer.</p><a href="https://dpoassist360.com/knowledge-centre/dpdp-rules-commencement-timeline/">DPO Assist, commencement timeline</a></li>
+<li><p>Of 680 popular UK sites, 12.6% made refusing as easy as accepting, and 50.1% had no “reject all” button. When 40 people in the US tried pop-ups, hiding “no” raised yeses by 22 to 23 points. That was Europe’s law, not India’s.</p><a href="https://arxiv.org/abs/2001.02479">Nouwens and others, Dark Patterns after the GDPR, 2020</a></li></ul>
+<p style="margin-top:40px"><a class="go" href="play.html">Start</a></p></section>
+</main>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

@@ -68,8 +68,22 @@
 	}
 	const wait = ( ms ) => new Promise( ( done ) => setTimeout( done, calm.matches ? 0 : ms ) );
 
+	// Sound stays off until someone asks for it.
 	let audio;
+	let loud = false;
+	const soundButton = $( '#sound' );
+	soundButton.addEventListener( 'click', () => {
+		loud = ! loud;
+		soundButton.setAttribute( 'aria-pressed', String( loud ) );
+		thud();
+	} );
 	function thud() {
+		if ( navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive && ! calm.matches ) {
+			navigator.vibrate( 18 );
+		}
+		if ( ! loud ) {
+			return;
+		}
 		try {
 			audio = audio || new AudioContext();
 			const t = audio.currentTime;
@@ -145,7 +159,8 @@
 				return;
 			}
 			el.setPointerCapture( e.pointerId );
-			grab = { x: e.clientX, y: e.clientY, sx: s.body.at.x, sy: s.body.at.y, far: 0 };
+			// On a phone the stamp rides above the thumb, so the file stays in view.
+			grab = { x: e.clientX, y: e.clientY, sx: s.body.at.x, sy: s.body.at.y, far: 0, lift: e.pointerType === 'touch' ? 58 : 0 };
 		} );
 		el.addEventListener( 'pointermove', ( e ) => {
 			if ( ! grab ) {
@@ -154,7 +169,8 @@
 			const dx = e.clientX - grab.x;
 			const dy = e.clientY - grab.y;
 			grab.far = Math.max( grab.far, Math.hypot( dx, dy ) );
-			s.body.go( { x: grab.sx + dx, y: grab.sy + dy, r: Math.max( -22, Math.min( 22, ( grab.sx + dx - s.body.at.x ) * 0.25 ) ) } );
+			s.body.go( { x: grab.sx + dx, y: grab.sy + dy - ( grab.far > 8 ? grab.lift : 0 ), r: Math.max( -22, Math.min( 22, ( grab.sx + dx - s.body.at.x ) * 0.25 ) ) } );
+			aim( grab.far > 8 ? below( s ) : null );
 		} );
 		el.addEventListener( 'pointerup', () => {
 			if ( ! grab ) {
@@ -164,13 +180,8 @@
 			grab = null;
 			s.dragged = dragged;
 			if ( dragged ) {
-				const mine = el.getBoundingClientRect();
-				const x = mine.left + mine.width / 2;
-				const y = mine.bottom - mine.height * 0.2;
-				const under = files.find( ( f ) => {
-					const r = f.el.getBoundingClientRect();
-					return x > r.left - 14 && x < r.right + 14 && y > r.top - 20 && y < r.bottom + 40;
-				} );
+				const under = below( s );
+				aim( null );
 				if ( under ) {
 					press( s, under );
 				} else {
@@ -180,6 +191,7 @@
 		} );
 		el.addEventListener( 'pointercancel', () => {
 			grab = null;
+			aim( null );
 			rest( s );
 		} );
 		el.addEventListener( 'click', () => {
@@ -194,6 +206,45 @@
 				s.body.kick( { y: -500, r: 160 } );
 			}
 		} );
+	} );
+
+	// The file under a stamp rises to meet it.
+	let aimed = null;
+	function aim( f ) {
+		if ( f === aimed ) {
+			return;
+		}
+		if ( aimed ) {
+			aimed.body.go( { y: 0 } );
+		}
+		aimed = f;
+		if ( f ) {
+			f.body.go( { y: -14 } );
+		}
+	}
+	function below( s ) {
+		// Where the stamp is heading, not where the spring has got to.
+		const o = office.getBoundingClientRect();
+		const x = o.left + s.body.to.x + s.el.offsetWidth / 2;
+		const y = o.top + s.body.to.y + s.el.offsetHeight * 0.8;
+		return files.find( ( f ) => {
+			const r = f.el.getBoundingClientRect();
+			return x > r.left - 14 && x < r.right + 14 && y > r.top - 20 && y < r.bottom + 40;
+		} ) || null;
+	}
+
+	// On a laptop, Y and N stamp the file in focus, or the next one waiting.
+	addEventListener( 'keydown', ( e ) => {
+		const word = { y: 'yes', n: 'no' }[ e.key.toLowerCase() ];
+		if ( ! word || e.metaKey || e.ctrlKey || e.altKey || e.repeat || office.getBoundingClientRect().bottom < innerHeight * 0.4 ) {
+			return;
+		}
+		const held = files.find( ( f ) => f.el === document.activeElement );
+		if ( held ) {
+			press( stamps[ word ], held );
+		} else {
+			stamps[ word ].el.click();
+		}
 	} );
 
 	function spot( s ) {
@@ -248,6 +299,10 @@
 		}
 		const known = files.filter( ( g ) => g.answer === 'yes' ).map( ( g ) => g.thing.name );
 		shop.setAttribute( 'aria-label', known.length ? 'The shop now knows: ' + known.join( ', ' ) : 'The shop knows nothing about you' );
+		if ( files.every( ( g ) => g.answer ) ) {
+			$( '#say' ).textContent = [ 'It knows nothing.', 'It knows one thing.', 'It knows two things.', 'It knows it all.' ][ known.length ];
+			$( '#next' ).hidden = false;
+		}
 		said.textContent = `${ f.thing.name }: ${ word }. ` + shop.getAttribute( 'aria-label' );
 	}
 
@@ -327,6 +382,10 @@
 			return;
 		}
 		const m = e.data;
+		if ( m.ready ) {
+			clearTimeout( late );
+			waiting.hidden = true;
+		}
 		if ( m.ran && lamps[ m.ran ] ) {
 			lamps[ m.ran ].set( true );
 		}
@@ -353,7 +412,27 @@
 		live.contentWindow.addEventListener( 'pagehide', () => Object.values( lamps ).forEach( ( l ) => l.set( false ) ) );
 	} );
 
-	live.src = 'shop.html'; // Set last, so no message from the shop is missed.
+	const waiting = $( '#wait' );
+	const retry = $( '#retry' );
+	let late;
+	function openShop() {
+		$( 'p', waiting ).textContent = 'Opening the shop';
+		retry.hidden = true;
+		clearTimeout( late );
+		late = setTimeout( () => {
+			$( 'p', waiting ).textContent = 'The shop did not open.';
+			retry.hidden = false;
+		}, 9000 );
+		live.src = 'shop.html';
+	}
+	retry.addEventListener( 'click', openShop );
+	openShop(); // Called last, so no message from the shop is missed.
+
+	try {
+		localStorage.setItem( 'dpdp-desk-visited', '1' );
+	} catch ( e ) {
+		// Storage can be blocked. The page works without it.
+	}
 
 	letter.addEventListener( 'click', () => {
 		letter.hidden = true;

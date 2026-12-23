@@ -98,3 +98,27 @@ h1{top:auto;bottom:auto;top:3vh;left:5vw;font-size:clamp(54px,17.500vw,84px);wid
 .phone{height:540px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Laptop: keys on the pads. Phone: thumb-sized controls. */
+.pad kbd{display:none}
+@media (hover:hover) and (pointer:fine){.pad i{display:grid;place-items:center}.pad kbd{display:block;font:700 15px/1 Typed,monospace;color:#fff}}
+.next{position:absolute;left:36%;bottom:3vh;translate:-50% 0;display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 22px;background:#fff;border:5px solid var(--line);border-radius:12px;font:400 26px/1 Rozha,serif;text-decoration:none;white-space:nowrap}
+.next svg{width:20px}
+.next[hidden]{display:none}
+.sound{position:absolute;left:58vw;bottom:3vh;width:52px;height:52px;padding:10px;border:0;background:none;color:var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sound svg{display:block;width:100%}
+.sound .on,.sound .off{fill:none;stroke:currentColor;stroke-width:2.500;stroke-linecap:round}
+.sound[aria-pressed=false] .on,.sound[aria-pressed=true] .off{display:none}
+.wait{position:absolute;inset:9px;display:grid;place-content:center;justify-items:center;gap:16px;background:#f3b63f;border-radius:17px;text-align:center}
+.wait[hidden]{display:none}
+.wait button{min-height:52px;padding:0 22px;font:inherit;color:#fff;background:var(--line);border:0;border-radius:10px;cursor:pointer}
+.wait button[hidden]{display:none}
+.book ol:empty::after{content:"Your answers land here.";display:block;padding:18px 16px;line-height:20px;color:#5d5a68}
+.tray:empty::after{content:"Open My data in the shop and send a request.";position:absolute;left:16px;right:16px;bottom:12px}
+.fold{padding:12px 0;text-underline-offset:.25em}
+summary{min-height:48px}
+@media (max-width:760px){
+.next{left:auto;right:12px;bottom:10px;translate:none;font-size:18px;padding:4px 12px;gap:8px;min-height:52px;border-width:4px;}
+.sound{left:auto;right:2px;top:calc(3vh + min(34vw,170px) + 9vh);bottom:auto}
+.pad{bottom:80px}
+}

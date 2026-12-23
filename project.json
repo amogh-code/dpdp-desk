@@ -7,7 +7,7 @@
     "Beside it, a pretend tea shop runs the plugin's own banner while you see the owner's desk react."
   ],
   "use": [
-    "Drag the YES or NO stamp onto a file.",
+    "Press Start, then drag the YES or NO stamp onto a file. On a laptop, Y and N work too.",
     "Scroll to the tea shop, make a choice, then change your mind with Privacy choices.",
     "Open My data in the shop and send a request.",
     "Press Open in WordPress to try the whole plugin, or Download to install it."
@@ -17,6 +17,7 @@
     "Taking back a yes reloads the page, because code that has already run can only be stopped by a fresh page.",
     "Every choice is tied to a fingerprint of the notice, so changing the notice asks everyone again.",
     "Opening the emailed link does nothing until the person presses Confirm, because mail scanners open links too.",
+    "The desk is built twice. On a phone the stamp rides above your thumb so you can see the file; on a laptop the Y and N keys do the stamping.",
     "26 browser checks pass on a real WordPress 6.9 site, and WordPress's own Plugin Check finds no errors."
   ],
   "stack": [
@@ -49,21 +50,28 @@
       "url": "https://dpdpa.com/dpdparules/rule3.html"
     },
     {
-      "text": "Most business duties start on 13 May 2027.",
-      "source": "eChai Ventures, When do the DPDP Rules come into force",
-      "url": "https://echai.ventures/startingup/registrations-notices/when-do-the-dpdp-rules-come-into-force-and-what-are-the-deadlines-for-my-business"
+      "text": "Most business duties start in May 2027.",
+      "source": "DPO Assist, DPDP Rules commencement timeline, 2026",
+      "url": "https://dpoassist360.com/knowledge-centre/dpdp-rules-commencement-timeline/"
+    },
+    {
+      "text": "On 680 popular UK sites, only 12.6% made refusing as easy as accepting. That is the opening guess, and why the plugin's yes and no buttons are the same size.",
+      "source": "Nouwens and others, Dark Patterns after the GDPR, 2020",
+      "url": "https://arxiv.org/abs/2001.02479"
     }
   ],
   "limits": [
     "It can't make a business compliant, and it isn't legal advice. No lawyer has reviewed it.",
     "It holds only scripts that WordPress loads by name or that are tagged by hand. It can't hold images, embeds or server cookies.",
     "Shop owners must supply their own checked translations.",
-    "It has not been used on a live shop yet, and WordPress.org has not reviewed it yet."
+    "It has not been used on a live shop yet, and WordPress.org has not reviewed it yet.",
+    "Nobody has measured whether visitors understand this pop-up better than others."
   ],
   "pictures": [
     "Three files about you, tied in red tape",
     "A tea shop whose windows light up when you say yes",
     "Three hanging lamps that show which trackers are running",
     "A desk tray where a data request lands with 30 days on it"
-  ]
+  ],
+  "play": "play.html"
 }

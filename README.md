@@ -7,7 +7,8 @@
 A free WordPress plugin that makes trackers wait for a yes, built around India's data protection law.
 
 - `plugin/dpdp-desk` is the plugin. `dpdp-desk.zip` is the same code, ready to install.
-- `index.html`, `shop.html` and `demo` are the hands-on page. The shop runs the plugin's own banner code against a pretend server.
+- `index.html` is the start page, `play.html` the hands-on desk, and `how.html` explains the method, the sources and the limits.
+- `shop.html` and `demo` are the pretend shop and its parts. The shop runs the plugin's own banner code against a pretend server.
 - `blueprint.json` opens the plugin in WordPress Playground.
 - `test/page.js` checks the page: `npm i playwright && npx playwright install chromium && node test/page.js`
 
