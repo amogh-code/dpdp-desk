@@ -59,5 +59,11 @@
     "It holds only scripts that WordPress loads by name or that are tagged by hand. It can't hold images, embeds or server cookies.",
     "Shop owners must supply their own checked translations.",
     "It has not been used on a live shop yet, and WordPress.org has not reviewed it yet."
+  ],
+  "pictures": [
+    "Three files about you, tied in red tape",
+    "A tea shop whose windows light up when you say yes",
+    "Three hanging lamps that show which trackers are running",
+    "A desk tray where a data request lands with 30 days on it"
   ]
 }
