@@ -26,7 +26,7 @@ async function start( browser, name, options ) {
 	const wide = () => page.evaluate( () => document.documentElement.scrollWidth > innerWidth );
 	await page.goto( home );
 	assert.equal( await wide(), false, 'no sideways scroll' );
-	const go = page.locator( options.isMobile ? '.float' : '#go' );
+	const go = page.locator( '#go' );
 	const box = await go.boundingBox();
 	assert.ok( box.y + box.height <= options.viewport.height, 'Start is on the first screen' );
 	assert.equal( await page.isDisabled( '#check' ), true, 'no answer before a guess' );
@@ -41,7 +41,6 @@ async function start( browser, name, options ) {
 	await page.waitForFunction( () => document.querySelector( '#wait' ).hidden );
 	assert.equal( await page.getAttribute( '#sound', 'aria-pressed' ), 'false', 'sound starts off' );
 	await page.goto( home );
-	assert.match( await page.innerText( '#skip' ), /Welcome back/ );
 	await page.keyboard.press( 'Enter' );
 	await page.waitForURL( '**/play.html' );
 	for ( const [ i, key, word ] of [ [ 0, 'y', 'yes' ], [ 1, 'n', 'no' ], [ 2, 'n', 'no' ] ] ) {
@@ -51,9 +50,14 @@ async function start( browser, name, options ) {
 	}
 	assert.equal( await page.innerText( '#say' ), 'It knows one thing.' );
 	assert.equal( await page.isVisible( '#next' ), true );
-	await page.goto( home + '?from=old' );
-	await page.waitForURL( '**/play.html?from=old' );
+	await page.goto( 'about:blank' );
+	await page.goto( home + '#data' );
+	await page.waitForURL( '**/play.html#data' );
+	await page.frameLocator( '#live' ).getByText( 'Send request' ).waitFor();
+	await page.goto( home + '?fbclid=x' );
+	assert.equal( await page.locator( '#go' ).count(), 1, 'a shared link still opens Home' );
 	await page.goto( home + 'how.html' );
+	await page.waitForURL( '**/made.html' );
 	assert.equal( await wide(), false, 'no sideways scroll' );
 	assert.deepEqual( errors, [] );
 	await context.close();

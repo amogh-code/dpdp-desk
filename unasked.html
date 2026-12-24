@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cutting Chai (pretend shop)</title>
+<link rel="stylesheet" href="demo/shop.css?v=d5639b7a">
+</head>
+<body>
+<header><b>Cutting Chai</b></header>
+<main id="home">
+<svg viewBox="0 0 320 250" role="img" aria-label="A glass of tea"><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"><path class="steam" d="M130 62c-14-16 14-26 0-46"/><path class="steam" d="M162 58c-14-16 14-26 0-46"/><path class="steam" d="M194 62c-14-16 14-26 0-46"/></g><path d="M102 78h120l-16 150h-88z" fill="#fff" opacity=".35"/><path d="M106 104h112l-12 116h-88z" fill="#a4511f"/><path d="M106 104h112l-1.600 16H107.600z" fill="#d99a5b"/><g stroke="#fff" stroke-width="3" opacity=".45"><path d="M130 82l8 140M162 82v140M194 82l-8 140"/></g><path d="M102 78h120l-16 150h-88z" fill="none" stroke="#5b2410" stroke-width="5" stroke-linejoin="round"/></svg>
+<p>Half a glass. Full strength.</p>
+</main>
+<!-- The same three pretend trackers as shop.html, with nothing to hold them. -->
+<script>
+function tellDesk( message ) {
+	if ( window.parent !== window ) {
+		window.parent.postMessage( Object.assign( { dpdpDemo: true }, message ), location.origin );
+	}
+}
+</script>
+<script>tellDesk( { ran: 'visits' } );</script>
+<script>tellDesk( { ran: 'ads' } );</script>
+<script>tellDesk( { ran: 'place' } );</script>
+</body>
+</html>

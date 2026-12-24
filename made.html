@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How it’s made: DPDP Desk</title>
+<meta name="description" content="How the plugin holds trackers until you answer, what it stores, and what it cost.">
+<meta name="author" content="Amogh Sai Krishnan">
+<meta property="og:title" content="How it’s made: DPDP Desk"><meta property="og:description" content="How the plugin holds trackers until you answer, what it stores, and what it cost."><meta property="og:url" content="https://amogh-code.github.io/dpdp-desk/made.html"><meta property="og:image" content="https://amogh-code.github.io/dpdp-desk/demo/cover.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3f95a0">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="demo/fonts/rozha-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="demo/fonts/courier-prime-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="demo/pages.css?v=bc46e78b">
+</head>
+<body class="made">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.300" result="holes"/><feComposite in="SourceGraphic" in2="holes" operator="in"/></filter>
+<symbol id="p-visits" viewBox="0 0 100 100"><path d="M34 14c11 0 15 12 13 24-2 9-3 13-12 13S23 47 21 38C18 26 23 14 34 14zM24 57h22c1 10-2 18-11 18s-12-9-11-18z"/><path d="M68 32c11 0 16 12 13 24-2 9-5 13-14 13s-10-4-12-13c-2-12 2-24 13-24zM56 75h22c1 10-3 18-12 18s-11-8-10-18z"/></symbol>
+<symbol id="p-ads" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 20c24 0 40 20 46 30-6 10-22 30-46 30S10 60 4 50c6-10 22-30 46-30zm0 9a21 21 0 1 0 0 42 21 21 0 0 0 0-42zm0 11a10 10 0 1 1 0 20 10 10 0 0 1 0-20z"/></symbol>
+<symbol id="p-place" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 5c20 0 33 14 33 32 0 22-22 41-33 58-11-17-33-36-33-58C17 19 30 5 50 5zm0 20a13 13 0 1 0 0 26 13 13 0 0 0 0-26z"/></symbol>
+</svg>
+<nav class="bar" aria-label="Pages"><div class="tabs"><a href="./">Home</a><a href="product.html">Product</a><a href="about.html">About</a><a href="made.html" aria-current=page>How&nbsp;it’s made</a><a class="begin" href="play.html" data-start>Start</a></div></nav>
+<main>
+<section class="live"><div class="say"><h1>Held, then let go.</h1><p>These three lines are read live from the shop’s own page. Answer it, then change your mind.</p>
+<ol class="tags" id="tags" aria-live="polite"></ol><p class="after" id="timer" role="status">Nothing runs yet.</p></div>
+<div class="screen" id="lab"><iframe title="The tea shop running the real plugin"></iframe></div></section>
+<section class="path"><h2>One answer’s journey</h2><ol class="four">
+<li><svg viewBox="0 0 200 160" aria-hidden="true"><path d="M0 0h200v160H0z" fill="#d3e8e6"/><path d="M30 40h140v96H30z" fill="#e6c284"/><path d="M30 40h54l10-16H30z" fill="#d2a964"/><text x="100" y="82" text-anchor="middle" font-size="25" fill="#1d1a2b">&lt;script&gt;</text><path d="M30 104h140M100 40v96" stroke="#c4182d" stroke-width="10"/><circle cx="100" cy="104" r="14" fill="#c4182d"/></svg><h3>Held</h3><p>The script arrives as plain text, so the browser won’t run it.</p></li>
+<li><svg viewBox="0 0 200 160" aria-hidden="true"><path d="M0 0h200v160H0z" fill="#d3e8e6"/><rect x="22" y="26" width="156" height="110" rx="8" fill="#fff" stroke="#1d1a2b" stroke-width="5"/><path d="M36 46h14v14H36zM36 68h14v14H36z" fill="none" stroke="#1d1a2b" stroke-width="4"/><path d="M60 53h84M60 75h66" stroke="#1d1a2b" stroke-width="6"/><rect x="36" y="98" width="60" height="26" rx="5" fill="#0b4f9c"/><rect x="104" y="98" width="60" height="26" rx="5" fill="#0b4f9c"/><text x="66" y="117" text-anchor="middle" font-size="17" fill="#fff">Yes</text><text x="134" y="117" text-anchor="middle" font-size="17" fill="#fff">No</text></svg><h3>Asked</h3><p>Nothing is ticked. Yes and no are the same size.</p></li>
+<li><svg viewBox="0 0 200 160" aria-hidden="true"><path d="M0 0h200v160H0z" fill="#d3e8e6"/><path d="M36 18h136v124H36z" fill="#fff" stroke="#1d1a2b" stroke-width="5"/><path d="M28 18h16v124H28z" fill="#c4182d"/><text x="54" y="51" font-size="17" fill="#1d1a2b">9:41</text><use href="#p-visits" x="104" y="32" width="24" height="24" fill="#4a2391"/><use href="#p-ads" x="136" y="32" width="24" height="24" fill="#a9a3a0"/><text x="54" y="87" font-size="17" fill="#1d1a2b">9:42</text><use href="#p-visits" x="104" y="68" width="24" height="24" fill="#a9a3a0"/><use href="#p-ads" x="136" y="68" width="24" height="24" fill="#a9a3a0"/><text x="54" y="123" font-size="17" fill="#1d1a2b">9:50</text><use href="#p-visits" x="104" y="104" width="24" height="24" fill="#4a2391"/><use href="#p-ads" x="136" y="104" width="24" height="24" fill="#4a2391"/></svg><h3>Written down</h3><p>The answer is saved with the time and the notice you saw.</p></li>
+<li><svg viewBox="0 0 200 160" aria-hidden="true"><path d="M0 0h200v160H0z" fill="#d3e8e6"/><path d="M100 0v44" stroke="#1d1a2b" stroke-width="5"/><path d="M86 40h28v18H86z" fill="#1d1a2b"/><circle cx="100" cy="92" r="38" fill="#b48c4b" stroke="#1d1a2b" stroke-width="5"/><use href="#p-visits" x="78" y="70" width="44" height="44" fill="#8a6731"/><g transform="translate(140 128) rotate(-7)"><g class=""><path d="M-52-29H52V29H-52z" fill="#fff"/><rect x="-47" y="-24" width="94" height="48" rx="6" fill="none" stroke="#c4182d" stroke-width="5"/><text class="mark" y="14" fill="#c4182d">NO</text></g></g></svg><h3>Taken back</h3><p>Say no later and the page reloads without the script.</p></li>
+</ol></section>
+<section class="parts"><h2>Four small decisions</h2><div class="look"><div class="marked"><img src="pictures/parts.webp" width="760" height="760" alt="The pop-up with numbered parts" loading="lazy" decoding="async"><i style="left:5.5%;top:22.6%">1</i><i style="left:82.3%;top:41.2%">2</i><i style="left:63.3%;top:66.8%">3</i><i style="left:49.2%;top:80.0%">4</i></div>
+<ol><li>Nothing is ticked for you.</li><li>Each line says what is used, and why.</li><li>Yes and no share one size and colour.</li><li>You can mix. Tick one and save.</li></ol></div></section>
+<section class="where"><h2>Where an answer lives</h2><div class="flow">
+<div><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="38" y="4" width="44" height="82" rx="8" fill="#fff" stroke="#1d1a2b" stroke-width="5"/><path d="M52 74h16" stroke="#1d1a2b" stroke-width="5"/></svg><h3>Your browser</h3><p>One cookie keeps your choices. 7 KB of plain JavaScript asks and holds.</p></div><i aria-hidden="true"></i>
+<div><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M14 34h92v50H14z" fill="#f3b63f"/><path d="M8 14h104v20H8z" fill="#5b2410"/><path d="M50 52h20v32H50z" fill="#5b2410"/></svg><h3>The shop’s WordPress</h3><p>PHP checks the answer matches the notice you saw.</p></div><i aria-hidden="true"></i>
+<div><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M22 6h84v78H22z" fill="#fff" stroke="#1d1a2b" stroke-width="5"/><path d="M14 6h12v78H14z" fill="#c4182d"/><path d="M40 28h52M40 46h52M40 64h36" stroke="#1d1a2b" stroke-width="5"/></svg><h3>The shop’s own log</h3><p>A random ID, the choices and the time. No name, no IP address, no outside service.</p></div></div></section>
+<section class="dots"><h2>Why the no is so big</h2><canvas id="sites" width="1020" height="600" role="img" aria-label="680 dots, one per site. 86 let you say no as easily as yes. 341 had no reject-all button. The other 253 made it take more clicks."></canvas>
+<ul class="key"><li class="a"><b>12.6%</b> let you say no as easily as yes</li><li class="b"><b>37.3%</b> made saying no take more clicks</li><li class="c"><b>50.1%</b> had no “reject all” at all</li></ul><p class="small">680 popular UK sites, counted by <a href="https://arxiv.org/abs/2001.02479">Nouwens and others, 2020</a>. That’s the UK, not India.</p></section>
+<section class="trade"><h2>What we chose, and what it cost</h2><dl>
+<div><dt>A no reloads the page.</dt><dd>You lose your place. But code that has run can’t be un-run.</dd></div>
+<div><dt>The shop picks which scripts wait.</dt><dd>If it forgets one, that one still runs.</dd></div>
+<div><dt>A new notice asks everyone again.</dt><dd>Visitors see the pop-up more often.</dd></div>
+<div><dt>An emailed request needs one more press.</dt><dd>It’s slower. But mail scanners open links too.</dd></div></dl></section>
+<section class="tested"><h2>What was checked</h2><ul class="ticks"><li><b>26</b>browser checks passed on a real WordPress 6.9 site</li><li><b>0</b>errors from WordPress’s own Plugin Check</li><li><b>0</b>people studied. Nobody has measured if visitors understand it better</li></ul>
+<details><summary>Sources</summary><ul class="src">
+<li>Consent needs a clear action, and must be about as easy to take back as to give. <a href="https://dpdpa.com/dpdpa2023/chapter-2/section6.html">Digital Personal Data Protection Act 2023, section 6</a></li>
+<li>A notice lists each kind of data and what it’s for. <a href="https://dpdpa.com/dpdparules/rule3.html">Digital Personal Data Protection Rules 2025, rule 3</a></li>
+<li>The main duties start in May 2027. Guides differ on the 13th or 14th. <a href="https://dpoassist360.com/knowledge-centre/dpdp-rules-commencement-timeline/">DPO Assist, timeline</a></li>
+<li>680 UK sites. When 40 people in the US tried pop-ups, hiding the no raised yeses by 22 to 23 points. <a href="https://arxiv.org/abs/2001.02479">Nouwens and others, Dark Patterns after the GDPR, 2020</a></li></ul></details>
+<details><summary>What’s real and what’s pretend</summary><p>The pop-up, notice and form are the plugin’s own code. The tea shop, its three trackers and the desk are props. In the demo, a pretend server answers inside your browser.</p></details>
+<details><summary>Code and tools</summary><p>PHP, plain JavaScript, SVG and CSS, with no libraries. WordPress Playground opens the full plugin in a tab. <a href="https://github.com/amogh-code/dpdp-desk">Read the code on GitHub</a>, GPL licensed.</p></details></section>
+</main>
+<div class="wipe"></div>
+<script src="demo/pages.js?v=e473a5bd"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

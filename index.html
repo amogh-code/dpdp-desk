@@ -2,53 +2,50 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>if(location.search||location.hash)location.replace("play.html"+location.search+location.hash)</script>
+<script>if(/^#(play|real|data)$/.test(location.hash))location.replace("play.html"+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DPDP Desk: make websites ask first</title>
 <meta name="description" content="A free WordPress plugin that makes a website ask before it tracks you.">
 <meta name="author" content="Amogh Sai Krishnan">
 <meta property="og:title" content="DPDP Desk: make websites ask first"><meta property="og:description" content="A free WordPress plugin that makes a website ask before it tracks you."><meta property="og:url" content="https://amogh-code.github.io/dpdp-desk/"><meta property="og:image" content="https://amogh-code.github.io/dpdp-desk/demo/cover.png"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#d3e8e6">
+<meta name="theme-color" content="#3f95a0">
 <link rel="icon" href="icon.svg">
 <link rel="preload" href="demo/fonts/rozha-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="demo/fonts/courier-prime-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="demo/start.css">
+<link rel="stylesheet" href="demo/pages.css?v=bc46e78b">
 </head>
-<body>
+<body class="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.300" result="holes"/><feComposite in="SourceGraphic" in2="holes" operator="in"/></filter>
 <symbol id="p-visits" viewBox="0 0 100 100"><path d="M34 14c11 0 15 12 13 24-2 9-3 13-12 13S23 47 21 38C18 26 23 14 34 14zM24 57h22c1 10-2 18-11 18s-12-9-11-18z"/><path d="M68 32c11 0 16 12 13 24-2 9-5 13-14 13s-10-4-12-13c-2-12 2-24 13-24zM56 75h22c1 10-3 18-12 18s-11-8-10-18z"/></symbol>
 <symbol id="p-ads" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 20c24 0 40 20 46 30-6 10-22 30-46 30S10 60 4 50c6-10 22-30 46-30zm0 9a21 21 0 1 0 0 42 21 21 0 0 0 0-42zm0 11a10 10 0 1 1 0 20 10 10 0 0 1 0-20z"/></symbol>
 <symbol id="p-place" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 5c20 0 33 14 33 32 0 22-22 41-33 58-11-17-33-36-33-58C17 19 30 5 50 5zm0 20a13 13 0 1 0 0 26 13 13 0 0 0 0-26z"/></symbol>
 </svg>
+<nav class="bar" aria-label="Pages"><div class="tabs"><a href="./" aria-current=page>Home</a><a href="product.html">Product</a><a href="about.html">About</a><a href="made.html">How&nbsp;it’s made</a><a class="begin" href="play.html" data-start>Start</a></div></nav>
+<main>
 <header class="hero">
-<a class="skip" id="skip" href="play.html" data-start>Skip</a>
 <h1>DPDP Desk</h1>
-<div class="lead"><p>A free WordPress plugin that makes a website ask before it tracks you. Built for India’s new data law.</p>
-<p class="ours">Our take: a yes only counts if no was just as easy.<span class="roomy"> Many pop-ups hide the no.</span></p></div>
+<p class="lead">A free WordPress plugin that makes a website ask before it tracks you. Built for India’s new data law.</p>
 <ol class="folders" aria-label="What you will do" tabindex="0">
 <li class="folder"><svg viewBox="0 0 300 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><path d="M-60 0h420v200H-60z" fill="#d3e8e6"/><path d="M-60 150h420v50H-60z" fill="#3f95a0"/><g transform="translate(20 42) scale(0.62)"><path d="M8 16a8 8 0 0 1 8-8h62l14 18h92a8 8 0 0 1 8 8v60H8z" fill="#d2a964"/><rect x="4" y="34" width="192" height="180" rx="7" fill="#e6c284"/><g class="hide"><use href="#p-visits" x="50" y="62" width="100" height="100" fill="#1d1a2b"/></g></g><g transform="translate(82 120) rotate(-6)"><g class="shown"><path d="M-52-29H52V29H-52z" fill="#fff"/><rect x="-47" y="-24" width="94" height="48" rx="6" fill="none" stroke="#c4182d" stroke-width="5"/><text class="mark" y="14" fill="#c4182d">NO</text></g></g><g transform="translate(156 42) scale(0.62)"><path d="M8 16a8 8 0 0 1 8-8h62l14 18h92a8 8 0 0 1 8 8v60H8z" fill="#d2a964"/><rect x="4" y="34" width="192" height="180" rx="7" fill="#e6c284"/><g class="hide"><use href="#p-place" x="50" y="62" width="100" height="100" fill="#1d1a2b"/></g></g><g transform="translate(218 120) rotate(5)"><g class="shown"><path d="M-52-29H52V29H-52z" fill="#fff"/><rect x="-47" y="-24" width="94" height="48" rx="6" fill="none" stroke="#4a2391" stroke-width="5"/><text class="mark" y="14" fill="#4a2391">YES</text></g></g><g transform="translate(82 142)"><g class="mv drop stampy"><path d="M0-92c13 0 19 9 19 18 0 10-8 14-9 24 0 8 2 13 6 19h-32c4-6 6-11 6-19-1-10-9-14-9-24 0-9 6-18 19-18z" fill="#7a3b1b"/><rect x="-36" y="-32" width="72" height="26" rx="4" fill="#1d1a2b"/><path d="M-33-6h66v7h-66z" fill="#c4182d"/><text class="s" y="-12">NO</text></g></g></svg><p>Stamp yes or no</p></li>
 <li class="folder"><svg viewBox="0 0 300 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><path d="M-60 0h420v200H-60z" fill="#d3e8e6"/><path d="M-60 150h420v50H-60z" fill="#3f95a0"/><path d="M32 50h236v130H32z" fill="#f3b63f"/><path d="M32 158h236v22H32z" fill="#5b2410"/><circle cx="78" cy="112" r="31" fill="#2a1108"/><circle class="lid shut" cx="78" cy="112" r="32" fill="#5b2410"/><circle cx="150" cy="112" r="31" fill="#2a1108"/><circle class="lid shut" cx="150" cy="112" r="32" fill="#5b2410"/><circle cx="222" cy="112" r="31" fill="#fff3b8"/><use href="#p-place" x="201" y="91" width="42" height="42" fill="#4a2391"/><circle class="lid" cx="222" cy="112" r="32" fill="#5b2410"/><path d="M24 22h252v28H24z" fill="#5b2410"/><path d="M24 50h36v9a18 18 0 0 1-36 0z" fill="#c4182d"/><path d="M60 50h36v9a18 18 0 0 1-36 0z" fill="#fff"/><path d="M96 50h36v9a18 18 0 0 1-36 0z" fill="#c4182d"/><path d="M132 50h36v9a18 18 0 0 1-36 0z" fill="#fff"/><path d="M168 50h36v9a18 18 0 0 1-36 0z" fill="#c4182d"/><path d="M204 50h36v9a18 18 0 0 1-36 0z" fill="#fff"/><path d="M240 50h36v9a18 18 0 0 1-36 0z" fill="#c4182d"/><text class="s" x="150" y="43">CUTTING CHAI</text></svg><p>See what the shop learns</p></li>
 <li class="folder"><svg viewBox="0 0 300 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><path d="M-60 0h420v200H-60z" fill="#d3e8e6"/><path d="M-60 150h420v50H-60z" fill="#3f95a0"/><g class="mv slip"><path d="M58 84h184v82H58z" fill="#fff" stroke="#1d1a2b" stroke-width="5"/><text x="102" y="142" text-anchor="middle" font-family="Rozha,serif" font-size="50" fill="#c4182d">30</text><text x="140" y="121" font-size="19" fill="#1d1a2b">days to</text><text x="140" y="143" font-size="19" fill="#1d1a2b">answer</text></g><path d="M36 122v56h228v-56" fill="none" stroke="#1d1a2b" stroke-width="7"/><path d="M40 146h220v29H40z" fill="#d2a964"/></svg><p>Ask it to erase you</p></li>
 </ol>
-<div class="start"><p>In 2 minutes you’ll know how to spot a fair pop-up. Run a site? Keep the plugin.</p><a class="go" id="go" href="play.html" data-start>Start</a></div>
+<div class="start"><ul class="facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 minutes</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2"/><path d="M11 18.500h2"/></svg>Phone or laptop</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg>What you type is never sent</li></ul><a class="go" id="go" href="play.html" data-start>Start</a></div>
 </header>
-<main>
 <section class="ask" id="guess"><h2>How many play fair?</h2>
 <p class="q">Of every 100 cookie pop-ups, how many let you say no as easily as yes? <span class="mouse">Drag across the files.</span><span class="touch">Slide your thumb across.</span></p>
 <div class="field"><div class="grid" id="grid" aria-hidden="true"></div><input id="range" type="range" min="0" max="100" value="0" aria-label="Your guess, out of 100"></div>
-<div class="read"><output id="out">0</output><button class="check" id="check" type="button" disabled>See the answer</button><p class="why" id="why" aria-live="polite" hidden>About 13. Half had no “reject all” button anywhere. <a href="https://arxiv.org/abs/2001.02479">680 popular UK sites, 2020</a></p></div>
+<div class="read"><output id="out">0</output><button class="check" id="check" type="button" disabled>See the answer</button><p class="why" id="why" aria-live="polite" hidden>It’s about 13. Half had no “reject all” button anywhere. <a href="https://arxiv.org/abs/2001.02479">680 popular UK sites, 2020</a></p></div>
 </section>
-<section class="know"><h2>Good to know</h2>
-<div><svg viewBox="0 0 300 150" aria-hidden="true"><rect x="75" y="8" width="150" height="134" rx="12" fill="#f3b63f" stroke="#1d1a2b" stroke-width="6"/><rect x="90" y="56" width="120" height="74" rx="5" fill="#fff"/><path d="M100 72h84" stroke="#1d1a2b" stroke-width="6"/><rect x="100" y="94" width="46" height="24" rx="5" fill="#0b4f9c"/><rect x="154" y="94" width="46" height="24" rx="5" fill="#0b4f9c"/></svg><h3>The pop-up is real</h3><p>It’s the plugin’s own code. The tea shop and its trackers are props.</p></div>
-<div><svg viewBox="0 0 300 150" aria-hidden="true"><path d="M80 40h140v90H80z" fill="#e6c284"/><path d="M80 40h54l10-16h-54z" fill="#d2a964"/><path d="M80 92h140M150 40v90" stroke="#c4182d" stroke-width="11"/><circle cx="150" cy="92" r="16" fill="#c4182d"/></svg><h3>Nothing leaves this page</h3><p>No account, no trackers. What you type is never sent.</p></div>
-<div><svg viewBox="0 0 300 150" aria-hidden="true"><path d="M150 18v108M96 128h108M82 40h136" stroke="#1d1a2b" stroke-width="8" stroke-linecap="round"/><path d="M52 88h60L82 42zM188 88h60l-30-46z" fill="none" stroke="#1d1a2b" stroke-width="5"/><path d="M50 88h64a32 22 0 0 1-64 0zM186 88h64a32 22 0 0 1-64 0z" fill="#4a2391"/></svg><h3>It isn’t legal advice</h3><p>It can’t make a business follow the law, and no lawyer has reviewed it.</p></div>
-</section>
-<section class="end"><a class="go" href="play.html" data-start>Start</a><a href="how.html">How it works, and what isn’t proven</a></section>
+<section class="more"><h2>Open a file</h2><div class="drawer">
+<a class="folder" href="product.html"><img src="pictures/tile-product.webp" width="640" height="430" alt="Two shops: three trackers already running in one, none in the other" loading="lazy" decoding="async"><span>Product</span></a>
+<a class="folder" href="about.html"><img src="pictures/tile-about.webp" width="640" height="430" alt="A pop-up that hides the no, beside one that does not" loading="lazy" decoding="async"><span>About</span></a>
+<a class="folder" href="made.html"><img src="pictures/tile-made.webp" width="640" height="430" alt="Three script tags, held until you answer" loading="lazy" decoding="async"><span>How it’s made</span></a>
+</div></section>
 </main>
-<a class="go float" href="play.html" data-start>Start</a>
 <div class="wipe"></div>
-<script src="demo/start.js"></script>
+<script src="demo/pages.js?v=e473a5bd"></script>
 <script src="https://amogh-code.github.io/signature.js" defer></script>
 </body>
 </html>

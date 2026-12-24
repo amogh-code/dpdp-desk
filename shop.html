@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>Cutting Chai (pretend shop)</title>
 <!-- The plugin's own files, exactly as they ship. -->
-<link rel="stylesheet" href="plugin/dpdp-desk/assets/dpdp-desk.css">
-<link rel="stylesheet" href="demo/shop.css">
+<link rel="stylesheet" href="plugin/dpdp-desk/assets/dpdp-desk.css?v=196abc0e">
+<link rel="stylesheet" href="demo/shop.css?v=d5639b7a">
 </head>
 <body>
 <header><b>Cutting Chai</b><nav><button type="button" data-view="home" aria-pressed="true">Chai</button><button type="button" data-view="mine" aria-pressed="false">My data</button></nav></header>
@@ -61,11 +61,11 @@
 // Stands in for WordPress: same checks, but the records go to the desk beside this frame.
 var dpdpDesk = {"banner": "1", "rest": "https://shop.invalid/dpdp-desk/v1/", "version": "59b7923590a2", "purposes": [{"key": "visits", "label": "Count visits", "data": "Pages you open", "purpose": "To see what people read", "service": "A better shop"}, {"key": "ads", "label": "Ads that follow you", "data": "Things you look at", "purpose": "To show you ads", "service": "Offers"}, {"key": "place", "label": "Find my nearest shop", "data": "Where you are", "purpose": "To find a shop near you", "service": "Shop finder"}], "langs": {"en": {"name": "English", "banner": "May we use these? Nothing starts until you say yes.", "accept": "Accept all", "reject": "Reject all", "choose": "Privacy choices", "save": "Save my choices", "notice": ""}}, "rtl": ["ks", "sd", "ur"], "noticeUrl": "", "path": "/", "text": {"notice": "Full privacy notice", "error": "That did not save. Please try again.", "sending": "Sending…", "lang": "Language"}};
 </script>
-<script src="demo/pretend-server.js"></script>
+<script src="demo/pretend-server.js?v=3b24862a"></script>
 <!-- Three pretend trackers, held the way the plugin holds real ones. -->
 <script type="text/plain" data-dpdp="visits">tellDesk( { ran: 'visits' } );</script>
 <script type="text/plain" data-dpdp="ads">tellDesk( { ran: 'ads' } );</script>
 <script type="text/plain" data-dpdp="place">tellDesk( { ran: 'place' } );</script>
-<script src="plugin/dpdp-desk/assets/dpdp-desk.js"></script>
+<script src="plugin/dpdp-desk/assets/dpdp-desk.js?v=0040625a"></script>
 </body>
 </html>

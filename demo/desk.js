@@ -377,6 +377,7 @@
 	const live = $( '#live' );
 	const letter = $( '#letter' );
 	let pending = null;
+	let went = false;
 	addEventListener( 'message', ( e ) => {
 		if ( e.origin !== location.origin || e.source !== live.contentWindow || ! e.data || ! e.data.dpdpDemo ) {
 			return;
@@ -385,6 +386,11 @@
 		if ( m.ready ) {
 			clearTimeout( late );
 			waiting.hidden = true;
+			if ( location.hash === '#data' && ! went ) {
+				went = true;
+				$( '[data-view=mine]', live.contentDocument ).click();
+				$( '#real' ).scrollIntoView();
+			}
 		}
 		if ( m.ran && lamps[ m.ran ] ) {
 			lamps[ m.ran ].set( true );
@@ -426,13 +432,10 @@
 		live.src = 'shop.html';
 	}
 	retry.addEventListener( 'click', openShop );
+	// The shop starts fresh, even if its pop-up was answered on another page.
+	document.cookie = 'dpdp_desk=; max-age=0; path=' + location.pathname.replace( /[^/]*$/, '' );
 	openShop(); // Called last, so no message from the shop is missed.
 
-	try {
-		localStorage.setItem( 'dpdp-desk-visited', '1' );
-	} catch ( e ) {
-		// Storage can be blocked. The page works without it.
-	}
 
 	letter.addEventListener( 'click', () => {
 		letter.hidden = true;
