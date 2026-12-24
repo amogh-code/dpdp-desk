@@ -1,6 +1,9 @@
 {
   "title": "DPDP Desk",
   "words": "Data consent",
+  "line": "A free WordPress plugin that makes a site’s trackers wait for a yes.",
+  "section": "tools",
+  "wow": 1,
   "what": [
     "A free WordPress plugin that makes a site's trackers wait until a visitor says yes, for small Indian businesses.",
     "The page lets you feel it: stamp three files about you, and watch what the shop learns.",
